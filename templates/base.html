@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}AI Validation Engine{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            --green: #1F4D3A;
+            --green-dark: #163829;
+            --sage: #7A9B87;
+            --gold: #C6A15B;
+            --cream: #F7F5F0;
+            --dark: #1A1A1A;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+        }
+        header {
+            background: var(--green-dark);
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header .brand { font-weight: 700; letter-spacing: 1px; }
+        header .brand span { color: var(--gold); }
+        header a { color: #D9E2DC; text-decoration: none; font-size: 0.9rem; margin-left: 1rem; }
+        header a:hover { color: #fff; }
+        main { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        h1 { color: var(--green); }
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 1rem;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid #eee; font-size: 0.92rem; }
+        th { color: var(--sage); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.5px; }
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #fff;
+        }
+        .badge.approve { background: var(--green); }
+        .badge.monitor { background: var(--gold); }
+        .badge.pivot { background: #B85042; }
+        .badge.decline { background: #7a2e2e; }
+        .badge.none { background: #999; }
+        form.inline { display: inline; }
+        button, input[type=submit] {
+            background: var(--green);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        button:hover { background: var(--green-dark); }
+        input[type=text], input[type=password], input[type=email] {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+        .muted { color: #777; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">KÓYÀ <span>AI VALIDATION ENGINE</span></div>
+        <nav>
+            {% if user.is_authenticated %}
+                <span>{{ user.username }}</span>
+                <a href="{% url 'logout' %}">Log out</a>
+            {% else %}
+                <a href="{% url 'login' %}">Log in</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
